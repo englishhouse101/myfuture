@@ -145,7 +145,7 @@
     <div class="my-auto bg-white rounded-3xl overflow-hidden shadow-xl border-2 border-amber-200/90">
       <div id="cover-banner-slot" class="relative w-full aspect-[21/9] sm:aspect-[24/8] min-h-[190px] max-h-[300px] overflow-hidden watercolor-paper">
         <div id="cover-svg-wrapper" class="w-full h-full"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-stone-900/55 via-transparent to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-900/45 via-transparent to-transparent"></div>
       </div>
 
       <div class="p-6 sm:p-10 text-center space-y-6 bg-gradient-to-b from-white via-paper to-sand/50">
@@ -196,127 +196,92 @@
   <!-- ===================================================================== -->
   <div id="main-app-container" class="hidden w-full max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex-1 flex flex-col">
 
-    <!-- HEADER & WATERCOLOR BANNER -->
+    <!-- HEADER & LAYERED PAPER-CUT DIORAMA BANNER -->
     <header class="rounded-3xl overflow-hidden shadow-md border border-amber-200/80 bg-white mb-5">
       <div class="relative w-full aspect-[24/6] sm:aspect-[28/6] min-h-[145px] max-h-[220px] overflow-hidden watercolor-paper">
         <svg id="default-watercolor-svg" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" class="w-full h-full block">
           <defs>
-            <!-- Soft pale blue to warm cream sky gradient -->
             <linearGradient id="paperSkyGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#BCD6DF" />
-              <stop offset="52%" stop-color="#E7EFE9" />
-              <stop offset="78%" stop-color="#F6E9D2" />
-              <stop offset="100%" stop-color="#F2DFBE" />
+              <stop offset="0%" stop-color="#C8DFE8" />
+              <stop offset="48%" stop-color="#E7EEF0" />
+              <stop offset="78%" stop-color="#F7EBD3" />
+              <stop offset="100%" stop-color="#F5DFBC" />
             </linearGradient>
-            <!-- Subtle cardstock paper texture -->
-            <filter id="paperTexture" x="0%" y="0%" width="100%" height="100%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" result="noise" />
-              <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise" />
-              <feComposite operator="in" in="softNoise" in2="SourceGraphic" />
-              <feBlend mode="multiply" in2="SourceGraphic" />
+            <filter id="paperGrain" x="0%" y="0%" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" result="noise" />
+              <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.4  0 0 0 0 0.32  0 0 0 0.045 0" in="noise" result="softNoise" />
+              <feBlend mode="multiply" in="SourceGraphic" in2="softNoise" />
             </filter>
-            <!-- Paper cutout drop shadow -->
             <filter id="cutoutShadow" x="-15%" y="-15%" width="135%" height="145%">
-              <feDropShadow dx="2" dy="5" stdDeviation="4.5" flood-color="#2B3028" flood-opacity="0.22" />
+              <feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#2C2A29" flood-opacity="0.2" />
             </filter>
-            <!-- Softer shadow for small pieces & clouds -->
-            <filter id="softCutoutShadow" x="-15%" y="-15%" width="135%" height="145%">
-              <feDropShadow dx="1.5" dy="3.5" stdDeviation="3" flood-color="#2B3028" flood-opacity="0.18" />
+            <filter id="hillShadow" x="-10%" y="-25%" width="120%" height="150%">
+              <feDropShadow dx="0" dy="-2" stdDeviation="4" flood-color="#2C2A29" flood-opacity="0.14" />
             </filter>
           </defs>
 
-          <!-- Background sky -->
-          <rect width="1200" height="360" fill="url(#paperSkyGrad)" />
+          <rect width="1200" height="360" fill="url(#paperSkyGrad)" filter="url(#paperGrain)" />
 
-          <!-- Subtle paper grain overlay -->
-          <rect width="1200" height="360" fill="#FFFFFF" opacity="0.01" filter="url(#paperTexture)" />
-
-          <!-- Three oval white paper-cut clouds -->
-          <g fill="#F8F7F2" filter="url(#softCutoutShadow)">
-            <ellipse cx="185" cy="78" rx="95" ry="26" />
-            <ellipse cx="595" cy="64" rx="115" ry="28" />
-            <ellipse cx="980" cy="86" rx="100" ry="26" />
+          <!-- Oval Paper-Cut Clouds -->
+          <g fill="#F8F7F2" filter="url(#cutoutShadow)">
+            <ellipse cx="195" cy="86" rx="96" ry="26" />
+            <ellipse cx="622" cy="72" rx="126" ry="30" />
+            <ellipse cx="1010" cy="92" rx="108" ry="26" />
           </g>
 
-          <!-- Dashed white paper flight path -->
-          <path d="M475,168 Q625,134 755,98" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="11 9" stroke-linecap="round" filter="url(#softCutoutShadow)" />
+          <!-- Dashed Paper Flight Path -->
+          <path d="M510,170 Q645,126 765,98" fill="none" stroke="#F8F7F2" stroke-width="5" stroke-dasharray="12 10" stroke-linecap="round" filter="url(#cutoutShadow)" />
 
-          <!-- Airplane flying upward (coral wings, green tail, white body) -->
-          <g transform="translate(762, 82) rotate(-18)" filter="url(#cutoutShadow)">
-            <!-- Rear horizontal stabilizer -->
-            <path d="M12,18 L4,28 L16,28 L26,20 Z" fill="#D56747" />
-            <!-- Green vertical tail fin -->
-            <path d="M2,18 L-10,-4 L6,-2 L18,16 Z" fill="#4E8A6E" />
-            <!-- Upper coral wing -->
-            <path d="M46,12 L34,-12 L52,-10 L68,12 Z" fill="#D56747" />
-            <!-- White fuselage -->
-            <path d="M0,18 Q18,10 68,10 Q100,10 112,18 Q100,26 68,26 Q18,26 0,18 Z" fill="#F8F7F2" />
-            <!-- Cockpit & passenger windows -->
-            <ellipse cx="96" cy="15" rx="6" ry="3" fill="#4A7C82" />
-            <circle cx="80" cy="16" r="2.1" fill="#8FA3A0" />
-            <circle cx="71" cy="16" r="2.1" fill="#8FA3A0" />
-            <circle cx="62" cy="16" r="2.1" fill="#8FA3A0" />
-            <circle cx="53" cy="16" r="2.1" fill="#8FA3A0" />
-            <circle cx="44" cy="16" r="2.1" fill="#8FA3A0" />
-            <!-- Lower coral wing -->
-            <path d="M44,23 L32,45 L50,43 L66,23 Z" fill="#D56747" />
+          <!-- Paper-Cut Airplane -->
+          <g transform="translate(768, 86) rotate(-14)" filter="url(#cutoutShadow)">
+            <path d="M0,18 L78,10 L108,4 L118,12 L84,22 L12,30 Z" fill="#F9F8F3" />
+            <path d="M40,14 L58,-12 L72,-10 L58,13 Z" fill="#D56B4E" />
+            <path d="M32,24 L46,44 L58,42 L48,22 Z" fill="#D56B4E" />
+            <path d="M2,18 L-16,4 L-8,0 L14,16 Z" fill="#4E8A6E" />
+            <path d="M88,8 L98,7 L102,12 L90,14 Z" fill="#5D8E95" />
           </g>
 
-          <!-- Layered rolling sage and olive green paper hills -->
-          <path d="M0,224 Q260,192 540,226 T1200,210 L1200,360 L0,360 Z" fill="#839C7B" filter="url(#softCutoutShadow)" />
-          <path d="M0,256 Q340,218 680,252 T1200,236 L1200,360 L0,360 Z" fill="#A3B390" filter="url(#softCutoutShadow)" />
-          <path d="M0,308 Q420,278 820,304 T1200,282 L1200,360 L0,360 Z" fill="#768B6B" filter="url(#softCutoutShadow)" />
+          <!-- Layered Rolling Hills -->
+          <path d="M0,224 Q260,188 540,222 T1200,204 L1200,360 L0,360 Z" fill="#7D9676" filter="url(#hillShadow)" />
+          <path d="M0,256 Q340,218 690,252 T1200,232 L1200,360 L0,360 Z" fill="#A1B18E" filter="url(#hillShadow)" />
+          <path d="M0,294 Q420,270 840,294 T1200,280 L1200,360 L0,360 Z" fill="#7E8D6F" filter="url(#hillShadow)" />
 
-          <!-- Left: White Hospital Building with Teal Roof & Coral Cross -->
-          <g transform="translate(105, 148)" filter="url(#cutoutShadow)">
-            <!-- Main wall -->
-            <rect x="10" y="16" width="166" height="122" rx="2" fill="#F8F7F2" />
-            <!-- Teal roof cap -->
-            <rect x="0" y="4" width="186" height="16" rx="2" fill="#4E8387" />
-            <!-- Coral medical cross -->
-            <g fill="#D56747">
-              <rect x="82" y="34" width="22" height="54" rx="2" />
-              <rect x="66" y="50" width="54" height="22" rx="2" />
+          <!-- Left: Paper-Cut Hospital Building -->
+          <g transform="translate(116, 134)" filter="url(#cutoutShadow)">
+            <rect x="10" y="24" width="166" height="122" rx="2" fill="#F6F4EE" />
+            <rect x="0" y="12" width="186" height="16" rx="1" fill="#4E878A" />
+            <!-- Coral Medical Cross -->
+            <rect x="82" y="42" width="22" height="52" rx="1" fill="#D56B4E" />
+            <rect x="67" y="57" width="52" height="22" rx="1" fill="#D56B4E" />
+            <!-- Light Blue Door -->
+            <rect x="74" y="104" width="38" height="42" fill="#B5D3DF" />
+          </g>
+
+          <!-- Right: Paper-Cut Airport Control Tower -->
+          <g transform="translate(972, 102)" filter="url(#cutoutShadow)">
+            <rect x="44" y="2" width="4" height="32" fill="#A66B4F" />
+            <circle cx="46" cy="2" r="5" fill="#D56B4E" />
+            <rect x="30" y="72" width="32" height="114" fill="#EFE6D5" />
+            <polygon points="8,36 84,36 72,74 20,74" fill="#4E878A" />
+            <polygon points="18,44 74,44 66,64 26,64" fill="#BDD6E0" />
+          </g>
+
+          <!-- Center: Two Stylized Paper-Cut Friends -->
+          <g transform="translate(528, 198)" filter="url(#cutoutShadow)">
+            <!-- Friend 1 (Teal) -->
+            <path d="M-16,66 L-16,44 Q-16,28 0,28 Q16,28 16,44 L16,66 Z" fill="#4E878A" />
+            <circle cx="0" cy="14" r="13" fill="#D8AC84" />
+            <path d="M-14,12 Q-6,-6 12,4 Q16,8 14,14 Q6,8 -4,10 Q-10,12 -14,12 Z" fill="#4F3B2B" />
+            <!-- Friend 2 (Coral) -->
+            <g transform="translate(58, 2)">
+              <path d="M-14,14 Q-18,34 -12,42 L12,42 Q18,34 14,14 Q14,-4 0,-4 Q-14,-4 -14,14 Z" fill="#634532" />
+              <path d="M-16,64 L-14,42 Q-12,28 0,28 Q12,28 14,42 L16,64 Z" fill="#D56B4E" />
+              <circle cx="0" cy="14" r="12" fill="#E3B991" />
             </g>
-            <!-- Soft blue door -->
-            <rect x="70" y="96" width="46" height="42" rx="2" fill="#B5D0DA" />
-          </g>
-
-          <!-- Center: Two stylized paper-cut friends -->
-          <g transform="translate(495, 206)" filter="url(#cutoutShadow)">
-            <!-- Friend 1 (left - teal shirt) -->
-            <g>
-              <path d="M-2,62 L-2,44 Q-2,24 14,24 Q30,24 30,44 L30,62 Z" fill="#4E8387" />
-              <circle cx="14" cy="14" r="12" fill="#CFA17A" />
-              <path d="M1,14 Q2,0 16,1 Q28,2 27,13 Q20,8 12,10 Q5,12 1,14 Z" fill="#4A3525" />
-            </g>
-            <!-- Friend 2 (right - coral shirt) -->
-            <g transform="translate(46, 2)">
-              <path d="M2,60 L4,40 Q6,22 18,22 Q30,22 32,40 L34,60 Z" fill="#D56747" />
-              <path d="M3,28 Q2,10 18,4 Q34,10 33,28 Q26,22 18,22 Q10,22 3,28 Z" fill="#634532" />
-              <circle cx="18" cy="13" r="11" fill="#D9AE87" />
-            </g>
-          </g>
-
-          <!-- Right: Airport Control Tower -->
-          <g transform="translate(945, 96)" filter="url(#cutoutShadow)">
-            <!-- Antenna -->
-            <rect x="52" y="0" width="4" height="34" fill="#B87A5B" />
-            <circle cx="54" cy="2" r="4.5" fill="#B87A5B" />
-            <!-- Tower pillar -->
-            <rect x="38" y="84" width="32" height="106" fill="#EDE5D5" />
-            <!-- Control cabin base -->
-            <rect x="28" y="76" width="52" height="10" rx="2" fill="#3D6B6E" />
-            <!-- Control cabin angled body -->
-            <polygon points="16,38 92,38 80,78 28,78" fill="#4E8387" />
-            <!-- Cabin roof trim -->
-            <rect x="14" y="34" width="80" height="8" rx="2" fill="#EDE5D5" />
-            <!-- Cabin glass window -->
-            <polygon points="24,46 84,46 76,68 32,68" fill="#B5D0DA" />
           </g>
         </svg>
 
-        <div class="absolute inset-0 bg-gradient-to-t from-stone-900/75 via-stone-900/35 to-stone-900/15 flex flex-col justify-end p-4 sm:p-6">
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-900/70 via-stone-900/25 to-stone-900/10 flex flex-col justify-end p-4 sm:p-6">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
               <span class="block text-[11px] font-bold uppercase tracking-wider text-amber-200 mb-0.5">
@@ -356,7 +321,7 @@
       </div>
     </header>
 
-    <!-- NAVIGATION: SINGLE UNIFIED HAMBURGER MENU (MOBILE & DESKTOP) -->
+    <!-- NAVIGATION: UNIFIED HAMBURGER MENU -->
     <nav aria-label="Learning Sections" class="relative mb-5">
       <div class="flex items-center justify-between gap-3 bg-white border border-amber-200/80 rounded-2xl px-4 py-2.5 shadow-sm">
         <div class="flex items-center gap-2 min-w-0">
@@ -376,7 +341,6 @@
         </button>
       </div>
 
-      <!-- Dropdown Panel with All Sections & Exercises Directly Listed -->
       <div
         id="hamburger-menu-panel"
         class="hidden absolute right-0 left-0 sm:left-auto sm:w-80 top-full mt-2 z-30 bg-white border-2 border-amber-200 rounded-2xl shadow-xl p-2 space-y-1"
@@ -437,14 +401,14 @@
       </div>
 
       <div class="flex justify-end">
-        <button onclick="switchTab('personal')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-sage hover:bg-sageDark text-white font-semibold text-sm shadow transition">
-          Continue to Personal / Opinion <span>→</span>
+        <button onclick="switchTab('grammar')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-sage hover:bg-sageDark text-white font-semibold text-sm shadow transition">
+          Continue to Phrases &amp; Grammar Notes <span>→</span>
         </button>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 2: FLASHCARDS (STANDALONE TAB + MOVABLE PANEL)                -->
+    <!-- SECTION 2: FLASHCARDS                                                 -->
     <!-- ===================================================================== -->
     <section id="section-flashcards" class="tab-section hidden space-y-5">
       <div id="fc-panel-wrapper" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-amber-200/80 space-y-4">
@@ -466,10 +430,8 @@
           <p><strong>How to use Flashcards:</strong> Tap the card to flip between the English word/phrase, part of speech, and definition. Click the speaker button to hear pronunciation, or toggle <strong>Show Bahasa Indonesia</strong> on the back.</p>
         </div>
 
-        <!-- 3D Flip Card -->
         <div class="perspective-1000 w-full h-60 sm:h-64 cursor-pointer select-none" onclick="flipFlashcard()">
           <div id="fc-inner" class="flip-card-inner">
-            <!-- Front -->
             <div class="flip-card-front bg-gradient-to-br from-amber-50 via-white to-orange-50 border-2 border-amber-200 shadow-sm p-6 flex flex-col items-center justify-center text-center gap-3">
               <span id="fc-pos" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-clay/10 text-clay">Noun</span>
               <h3 id="fc-word" class="font-serif text-3xl sm:text-4xl font-bold text-stone-900">Future</h3>
@@ -478,7 +440,6 @@
               </button>
               <p class="text-[11px] text-stone-400">Tap card to flip</p>
             </div>
-            <!-- Back -->
             <div class="flip-card-back bg-gradient-to-br from-teal-50 via-white to-emerald-50 border-2 border-sage/40 shadow-sm p-6 flex flex-col items-center justify-center text-center gap-3">
               <span class="text-[11px] font-bold uppercase tracking-wider text-sageDark">English Meaning</span>
               <p id="fc-english" class="font-serif text-base sm:text-lg font-semibold text-stone-900 leading-snug">The time after now</p>
@@ -493,7 +454,6 @@
           </div>
         </div>
 
-        <!-- Flashcard Controls -->
         <div class="flex items-center justify-center gap-2">
           <button type="button" onclick="prevFlashcard()" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold text-xs sm:text-sm transition">← Prev</button>
           <button type="button" onclick="flipFlashcard()" class="px-4 py-2 rounded-xl bg-clay hover:bg-clayDark text-white font-bold text-xs sm:text-sm shadow-xs transition">🔄 Flip Card</button>
@@ -512,7 +472,6 @@
     <!-- SECTION 2B: USEFUL PHRASES & GRAMMAR NOTES                            -->
     <!-- ===================================================================== -->
     <section id="section-grammar" class="tab-section hidden space-y-5">
-      <!-- Useful Phrases & Expressions -->
       <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/80 space-y-5">
         <div class="border-b border-stone-200 pb-4">
           <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Useful Phrases and Expressions</h2>
@@ -521,7 +480,6 @@
         <div id="useful-phrases-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
 
-      <!-- Grammar Notes: Talking About the Future -->
       <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/80 space-y-5">
         <div class="border-b border-stone-200 pb-4">
           <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Grammar Notes: Talking About the Future</h2>
@@ -529,7 +487,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <!-- A. Want to -->
           <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3">
             <h3 class="font-serif font-bold text-lg text-clayDark">A. Using "Want to"</h3>
             <p class="text-xs sm:text-sm text-stone-700">We use <strong>want to + verb 1</strong> to talk about something we wish to do.</p>
@@ -547,7 +504,6 @@
             </p>
           </div>
 
-          <!-- B. Will -->
           <div class="p-4 sm:p-5 rounded-2xl bg-teal-50/70 border border-teal-200 space-y-3">
             <h3 class="font-serif font-bold text-lg text-sageDark">B. Using "Will"</h3>
             <p class="text-xs sm:text-sm text-stone-700">We use <strong>will + verb 1</strong> to talk about future actions, decisions, or promises.</p>
@@ -566,7 +522,6 @@
             </div>
           </div>
 
-          <!-- C. Going to -->
           <div class="p-4 sm:p-5 rounded-2xl bg-orange-50/70 border border-orange-200 space-y-3">
             <h3 class="font-serif font-bold text-lg text-clayDark">C. Using "Going to"</h3>
             <p class="text-xs sm:text-sm text-stone-700">We use <strong>am/is/are going to + verb 1</strong> to talk about future plans and intentions.</p>
@@ -585,7 +540,6 @@
           </div>
         </div>
 
-        <!-- D. Time Expressions -->
         <div class="p-4 sm:p-5 rounded-2xl bg-sand/70 border border-amber-200 space-y-3">
           <h3 class="font-serif font-bold text-base sm:text-lg text-stone-900">D. Important Future Time Expressions</h3>
           <div class="flex flex-wrap gap-2">
@@ -764,18 +718,18 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 5A: PERSONAL / OPINION (10 REQUIRED QUESTIONS)                -->
+    <!-- SECTION 5A: REQUIRED PERSONAL / OPINION (10 FULL SENTENCES)           -->
     <!-- ===================================================================== -->
     <section id="section-personal" class="tab-section hidden space-y-5">
       <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/80 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4">
           <div>
             <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Exercise 4: Personal / Opinion (10)</h2>
-            <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Required to unlock your final Result • Answer all 10 questions below.</p>
+            <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Required • Write a <strong>full sentence</strong> for every question (not a short answer).</p>
           </div>
           <div class="flex items-center gap-2">
-            <div id="personal-score-banner" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 font-bold text-sm">
-              <span id="personal-score-text">✓ Completed (10 / 10)</span>
+            <div id="personal-status-banner" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 font-bold text-sm">
+              ✓ Submitted (10 / 10)
             </div>
             <button type="button" onclick="toggleHowTo('personal')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300/80 text-xs font-bold transition">
               <span>❓</span> How to
@@ -785,12 +739,12 @@
 
         <div id="howto-personal" class="hidden bg-amber-50/90 border border-amber-200 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-amber-950 flex items-start gap-2.5">
           <span class="text-base mt-0.5">💡</span>
-          <p><strong>How to complete Personal / Opinion:</strong> Type a complete sentence in English for each of the 10 questions (do not write a short answer like "Doctor" or "Japan"). Click <strong>Submit Personal / Opinion</strong> when all 10 answers are filled in.</p>
+          <p><strong>How to answer Personal / Opinion:</strong> Answer all 10 questions using complete, grammatically clear sentences (for example, write <em>"When I grow up, I want to be a doctor."</em> instead of just <em>"Doctor."</em>). Once all 10 are filled in, click <strong>Submit Personal / Opinion</strong>.</p>
         </div>
 
-        <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-sm text-amber-950 flex items-start gap-2.5">
-          <span class="text-lg leading-none mt-0.5">⚠️</span>
-          <p><strong>Reminder:</strong> Write a <strong>full sentence</strong> for each answer (not a short answer). For example: <em>"When I grow up, I want to be a doctor."</em></p>
+        <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs sm:text-sm text-amber-950 font-medium flex items-center gap-2">
+          <span>✍️</span>
+          <span><strong>Reminder:</strong> Please write your answers in <strong>full sentences</strong>, not short answers!</span>
         </div>
 
         <div id="personal-questions-list" class="space-y-4"></div>
@@ -893,7 +847,6 @@
           <p><strong>How to practice Speaking:</strong> Read the personal/opinion prompt card. Toggle <strong>Show Suggestions</strong> if you need helpful words or sentence starters. Tap <strong>Record to Answer</strong> to record your voice and automatically transcribe it, then use <strong>Playback</strong> or <strong>Reset</strong> as needed.</p>
         </div>
 
-        <!-- Flashcard-style Question Prompt -->
         <div class="max-w-2xl mx-auto">
           <div class="rounded-3xl bg-gradient-to-br from-amber-50 via-white to-orange-50 border-2 border-amber-200 p-6 sm:p-7 shadow-md space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -909,7 +862,6 @@
               What do you want to be when you grow up?
             </h3>
 
-            <!-- Toggleable Suggestions & Sentence Starters -->
             <div class="text-center">
               <button type="button" onclick="toggleSpeakingHints()" id="speaking-hint-toggle" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold transition">
                 <span>💡</span> <span id="speaking-hint-label">Show Suggestions &amp; Starters</span>
@@ -928,14 +880,12 @@
             </div>
           </div>
 
-          <!-- Prompt Navigation -->
           <div class="flex items-center justify-center gap-2 mt-4">
             <button type="button" onclick="prevSpeakingPrompt()" class="px-4 py-2 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold text-xs sm:text-sm transition">← Prev Question</button>
             <button type="button" onclick="nextSpeakingPrompt()" class="px-4 py-2 rounded-2xl bg-sage hover:bg-sageDark text-white font-semibold text-xs sm:text-sm shadow-sm transition">Next Question →</button>
           </div>
         </div>
 
-        <!-- Recording, Transcription, Playback & Reset Panel -->
         <div class="max-w-2xl mx-auto p-5 rounded-3xl bg-sand/60 border border-amber-200/80 space-y-4">
           <div class="flex flex-wrap items-center justify-center gap-2.5">
             <button type="button" id="speaking-record-btn" onclick="toggleSpeakingRecording()" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-clay hover:bg-clayDark text-white font-bold text-sm shadow-md transition active:scale-95">
@@ -979,27 +929,26 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 6: FINAL REPORT & PDF EXPORT                                  -->
+    <!-- SECTION 6: FINAL REPORT & PDF EXPORT (ALWAYS VISIBLE; LOCKED SHARE)   -->
     <!-- ===================================================================== -->
     <section id="section-summary" class="tab-section hidden space-y-6">
-      <div id="summary-locked-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-amber-200 text-center space-y-4">
-        <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-3xl mx-auto">🔒</div>
-        <h2 class="font-serif text-2xl font-bold text-stone-900">Complete All 4 Required Exercises to Unlock Sharing &amp; PDF Download</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-4xl mx-auto pt-2 text-left">
-          <div id="status-card-quiz" class="p-4 rounded-2xl border border-stone-200 bg-stone-50 flex items-center justify-between gap-2">
-            <div><p class="text-xs font-bold text-stone-500">Exercise 1</p><p class="text-sm font-bold text-stone-800">Comprehension (15)</p></div>
+      <div id="summary-locked-card" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-amber-200 text-center space-y-3">
+        <p class="text-xs sm:text-sm font-bold text-amber-900">🔒 Complete all 4 required exercises below to unlock <strong>Share</strong> &amp; <strong>Save PDF</strong></p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-left">
+          <div id="status-card-quiz" class="p-3.5 rounded-2xl border border-stone-200 bg-stone-50 flex items-center justify-between gap-2">
+            <div><p class="text-[11px] font-bold text-stone-500">Exercise 1</p><p class="text-xs sm:text-sm font-bold text-stone-800">Comprehension (15)</p></div>
             <button onclick="switchTab('quiz')" class="px-3 py-1.5 rounded-xl bg-clay text-white text-xs font-semibold shrink-0">Go</button>
           </div>
-          <div id="status-card-structure" class="p-4 rounded-2xl border border-stone-200 bg-stone-50 flex items-center justify-between gap-2">
-            <div><p class="text-xs font-bold text-stone-500">Exercise 2</p><p class="text-sm font-bold text-stone-800">Structure (10)</p></div>
+          <div id="status-card-structure" class="p-3.5 rounded-2xl border border-stone-200 bg-stone-50 flex items-center justify-between gap-2">
+            <div><p class="text-[11px] font-bold text-stone-500">Exercise 2</p><p class="text-xs sm:text-sm font-bold text-stone-800">Structure (10)</p></div>
             <button onclick="switchTab('structure')" class="px-3 py-1.5 rounded-xl bg-clay text-white text-xs font-semibold shrink-0">Go</button>
           </div>
-          <div id="status-card-verbs" class="p-4 rounded-2xl border border-stone-200 bg-stone-50 flex items-center justify-between gap-2">
-            <div><p class="text-xs font-bold text-stone-500">Exercise 3</p><p class="text-sm font-bold text-stone-800">Irregular Verbs (30)</p></div>
+          <div id="status-card-verbs" class="p-3.5 rounded-2xl border border-stone-200 bg-stone-50 flex items-center justify-between gap-2">
+            <div><p class="text-[11px] font-bold text-stone-500">Exercise 3</p><p class="text-xs sm:text-sm font-bold text-stone-800">Irregular Verbs (30)</p></div>
             <button onclick="switchTab('verbs')" class="px-3 py-1.5 rounded-xl bg-clay text-white text-xs font-semibold shrink-0">Go</button>
           </div>
-          <div id="status-card-personal" class="p-4 rounded-2xl border border-stone-200 bg-stone-50 flex items-center justify-between gap-2">
-            <div><p class="text-xs font-bold text-stone-500">Exercise 4</p><p class="text-sm font-bold text-stone-800">Personal / Opinion (10)</p></div>
+          <div id="status-card-personal" class="p-3.5 rounded-2xl border border-stone-200 bg-stone-50 flex items-center justify-between gap-2">
+            <div><p class="text-[11px] font-bold text-stone-500">Exercise 4</p><p class="text-xs sm:text-sm font-bold text-stone-800">Personal / Opinion (10)</p></div>
             <button onclick="switchTab('personal')" class="px-3 py-1.5 rounded-xl bg-clay text-white text-xs font-semibold shrink-0">Go</button>
           </div>
         </div>
@@ -1053,92 +1002,17 @@
           <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
             <div>
               <p class="text-sm font-bold text-emerald-950">Total Combined Points</p>
-              <p class="text-xs text-emerald-800">"We need to be patient and never give up on our dreams."</p>
-            </div>
-            <p id="report-total-points" class="text-xl sm:text-2xl font-extrabold text-emerald-900">0 / 55</p>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-amber-200 space-y-3">
-          <p id="share-lock-hint" class="text-center text-xs sm:text-sm font-semibold text-amber-800">
-            🔒 Finish all 4 required exercises above to enable Share &amp; Save PDF.
-          </p>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
-            <button id="btn-share-whatsapp" onclick="shareOnWhatsAppAsPDF()" disabled class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-stone-300 text-stone-500 font-bold text-base shadow-sm transition cursor-not-allowed">
-              <span>Share on WhatsApp as PDF</span>
-            </button>
-            <button id="btn-save-pdf" onclick="savePDFToDevice()" disabled class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-stone-300 text-stone-500 font-bold text-base shadow-sm transition cursor-not-allowed">
-              <span>📄</span>
-              <span>Save as PDF on Device</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div id="summary-unlocked-card" class="hidden space-y-6">
-        <div id="printable-certificate" class="bg-white rounded-3xl p-6 sm:p-10 shadow-md border-2 border-amber-300 space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-amber-200 pb-6">
-            <div>
-              <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider mb-2">
-                English House 101 • Complete Study &amp; Score Result
-              </span>
-              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900">Future Plan</h2>
-              <p class="font-serif italic text-xs sm:text-sm text-stone-500">by Ahmad Dahlan (Alan)</p>
-            </div>
-            <div class="text-left sm:text-right">
-              <p class="text-xs text-stone-400 uppercase font-semibold">Completion Date</p>
-              <p id="report-date" class="text-sm font-bold text-stone-800"></p>
-            </div>
-          </div>
-
-          <div class="bg-sand/70 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <p class="text-xs font-semibold uppercase text-stone-500">Student Name</p>
-              <p id="report-student-name" class="text-lg font-bold text-stone-900">Student</p>
-            </div>
-            <div class="sm:text-right">
-              <p class="text-xs font-semibold uppercase text-stone-500">Overall Grade</p>
-              <p id="report-total-percent" class="text-2xl font-extrabold text-clay">0%</p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
-              <p class="text-xs font-semibold text-stone-500">1. Reading Comprehension</p>
-              <p id="report-quiz-score" class="text-2xl font-bold text-stone-900 mt-1">0 / 15</p>
-              <p id="report-quiz-pct" class="text-xs font-semibold text-clay mt-0.5">0%</p>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
-              <p class="text-xs font-semibold text-stone-500">1. Reading Comprehension</p>
-              <p id="report-quiz-score" class="text-2xl font-bold text-stone-900 mt-1">0 / 15</p>
-              <p id="report-quiz-pct" class="text-xs font-semibold text-clay mt-0.5">0%</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200">
-              <p class="text-xs font-semibold text-stone-500">2. Sentence Structure</p>
-              <p id="report-structure-score" class="text-2xl font-bold text-stone-900 mt-1">0 / 10</p>
-              <p id="report-structure-pct" class="text-xs font-semibold text-sageDark mt-0.5">0%</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-orange-50/70 border border-orange-200">
-              <p class="text-xs font-semibold text-stone-500">3. Irregular Verbs (V2)</p>
-              <p id="report-verbs-score" class="text-2xl font-bold text-stone-900 mt-1">0 / 30</p>
-              <p id="report-verbs-pct" class="text-xs font-semibold text-clayDark mt-0.5">0%</p>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
-            <div>
-              <p class="text-sm font-bold text-emerald-950">Total Combined Points</p>
-              <p class="text-xs text-emerald-800">"We need to be patient and never give up on our dreams."</p>
+              <p class="text-xs text-emerald-800">Personal / Opinion (10): <span id="report-personal-status" class="font-bold">Pending</span></p>
             </div>
             <p id="report-total-points" class="text-xl sm:text-2xl font-extrabold text-emerald-900">0 / 55</p>
           </div>
         </div>
 
         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-amber-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
-          <button onclick="shareOnWhatsAppAsPDF()" class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-base shadow-md transition active:scale-95">
+          <button id="btn-share-whatsapp" onclick="shareOnWhatsAppAsPDF()" disabled class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-stone-200 text-stone-400 font-bold text-base shadow-sm transition cursor-not-allowed">
             <span>Share on WhatsApp as PDF</span>
           </button>
-          <button onclick="savePDFToDevice()" class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-clay hover:bg-clayDark text-white font-bold text-base shadow-md transition active:scale-95">
+          <button id="btn-save-pdf" onclick="savePDFToDevice()" disabled class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-stone-200 text-stone-400 font-bold text-base shadow-sm transition cursor-not-allowed">
             <span>📄</span>
             <span>Save as PDF on Device</span>
           </button>
@@ -1197,203 +1071,203 @@
     ];
 
     const WORD_DICTIONARY = {
-      "a": { id: "sebuah / seorang", en: "One; used before a singular noun." },
-      "about": { id: "tentang", en: "On the subject of something." },
-      "airplane": { id: "pesawat terbang", en: "A flying vehicle with wings and engines." },
-      "airplanes": { id: "pesawat-pesawat terbang", en: "Flying vehicles with wings and engines." },
+      "a": { id: "sebuah / seorang", en: "One single thing or person." },
+      "about": { id: "tentang", en: "Concerning or relating to." },
+      "achieve": { id: "mencapai", en: "To successfully reach a goal." },
       "airport": { id: "bandara", en: "A place where airplanes take off and land." },
-      "already": { id: "sudah", en: "Before now or earlier than expected." },
+      "airplane": { id: "pesawat terbang", en: "A flying vehicle with wings." },
+      "airplanes": { id: "pesawat-pesawat terbang", en: "More than one flying vehicle with wings." },
+      "already": { id: "sudah", en: "Before now." },
       "also": { id: "juga", en: "In addition; too." },
-      "always": { id: "selalu", en: "At all times; every time." },
+      "always": { id: "selalu", en: "At all times." },
       "am": { id: "adalah / berumur", en: "Present form of 'be' used with 'I'." },
-      "amazing": { id: "menakjubkan / luar biasa", en: "Very surprising and wonderful." },
-      "an": { id: "sebuah / seorang", en: "One; used before a noun starting with a vowel sound." },
-      "and": { id: "dan", en: "Used to join two words or ideas together." },
-      "answered": { id: "menjawab", en: "Past tense of 'answer'; replied to a question." },
-      "are": { id: "adalah / berada", en: "Present form of 'be' used with you, we, they." },
-      "around": { id: "di seluruh / mengelilingi", en: "In many parts of a place; on all sides." },
-      "asked": { id: "bertanya", en: "Past tense of 'ask'; spoke a question." },
-      "at": { id: "di / pada", en: "Used to show a specific place or time." },
-      "australia": { id: "Australia", en: "A large country and continent south of Asia." },
+      "amazing": { id: "luar biasa / menakjubkan", en: "Very wonderful or surprising." },
+      "an": { id: "sebuah / seorang", en: "One single thing (used before vowel sounds)." },
+      "and": { id: "dan", en: "Used to connect words or sentences." },
+      "answered": { id: "menjawab", en: "Past tense of answer; replied." },
+      "are": { id: "adalah", en: "Present form of 'be' used with you/we/they." },
+      "around": { id: "di seluruh / mengelilingi", en: "All over or circling." },
+      "asked": { id: "bertanya", en: "Past tense of ask; requested an answer." },
+      "at": { id: "di / pada", en: "Used to show a place or time." },
+      "australia": { id: "Australia", en: "A country and continent in the southern hemisphere." },
       "aviation": { id: "penerbangan", en: "The activity or industry of flying airplanes." },
-      "back": { id: "kembali", en: "To a previous place or position." },
-      "be": { id: "menjadi / adalah", en: "To exist or to become something." },
+      "back": { id: "kembali", en: "Returning to a previous place." },
+      "be": { id: "menjadi / adalah", en: "To exist or become." },
       "because": { id: "karena", en: "For the reason that." },
-      "become": { id: "menjadi", en: "To begin to be something." },
-      "been": { id: "telah menjadi / sudah", en: "Past participle of 'be'." },
-      "before": { id: "sebelum", en: "Earlier than a particular time or event." },
+      "become": { id: "menjadi", en: "To grow or change into something." },
+      "been": { id: "telah menjadi", en: "Past participle of 'be'." },
+      "before": { id: "sebelum", en: "Earlier than." },
       "believe": { id: "percaya", en: "To feel confident that something is true or possible." },
-      "best": { id: "terbaik", en: "Of the highest quality; most liked." },
-      "better": { id: "lebih baik", en: "Improved in health, quality, or feeling." },
+      "best": { id: "terbaik", en: "Most good or favorite." },
+      "better": { id: "lebih baik", en: "Healthier or more good." },
       "big": { id: "besar", en: "Large in size or importance." },
-      "biology": { id: "biologi", en: "The scientific study of living things." },
-      "body": { id: "tubuh / badan", en: "The physical structure of a person or animal." },
-      "both": { id: "keduanya", en: "The two people or things together." },
-      "break": { id: "istirahat", en: "A short period of rest between classes or work." },
-      "but": { id: "tetapi / namun", en: "Used to show a contrast between two ideas." },
-      "can": { id: "bisa / dapat", en: "To be able to do something." },
-      "cares": { id: "peduli / merawat", en: "Looks after someone with kindness." },
-      "class": { id: "kelas / pelajaran", en: "A lesson or a group of students learning together." },
+      "biology": { id: "biologi", en: "The science of living things." },
+      "body": { id: "tubuh / badan", en: "The physical structure of a person." },
+      "both": { id: "keduanya", en: "The two together." },
+      "break": { id: "istirahat", en: "A short rest period." },
+      "but": { id: "tetapi", en: "Used to show a contrast." },
+      "can": { id: "bisa / dapat", en: "To be able to." },
+      "cares": { id: "peduli / merawat", en: "Shows concern and kindness." },
+      "class": { id: "kelas / pelajaran", en: "A school lesson or group of students." },
       "classmates": { id: "teman sekelas", en: "Students who are in the same class at school." },
       "communicate": { id: "berkomunikasi", en: "To share ideas or information with others." },
-      "countries": { id: "negara-negara", en: "Nations with their own governments and land." },
-      "daniel": { id: "Daniel", en: "The name of the twelve-year-old narrator of the story." },
-      "day": { id: "hari", en: "A period of 24 hours." },
-      "different": { id: "berbeda", en: "Not the same as another." },
-      "do": { id: "melakukan / apakah", en: "To perform an action; also used to form questions." },
+      "countries": { id: "negara-negara", en: "More than one nation." },
+      "daniel": { id: "Daniel", en: "The narrator of the story, a 12-year-old boy." },
+      "day": { id: "hari", en: "A 24-hour period." },
+      "different": { id: "berbeda", en: "Not the same." },
+      "do": { id: "melakukan / apakah", en: "To perform an action; also used in questions." },
       "doctor": { id: "dokter", en: "A person who treats sick people." },
       "dream": { id: "impian", en: "Something you really want to achieve." },
       "dreams": { id: "impian-impian", en: "Things you strongly hope to achieve." },
-      "during": { id: "selama", en: "Throughout the time of an event." },
-      "each": { id: "masing-masing / setiap", en: "Every one of two or more people or things." },
-      "easy": { id: "mudah", en: "Not difficult; needing little effort." },
-      "english": { id: "bahasa Inggris", en: "A global language spoken in many countries." },
-      "especially": { id: "terutama / khususnya", en: "More than usual; in particular." },
-      "exciting": { id: "menyenangkan / seru", en: "Causing great interest and happiness." },
+      "during": { id: "selama / pada saat", en: "Throughout the time of." },
+      "each": { id: "masing-masing", en: "Every one of two or more." },
+      "easy": { id: "mudah", en: "Not difficult." },
+      "english": { id: "bahasa Inggris", en: "An international language." },
+      "especially": { id: "terutama", en: "More than usual; particularly." },
+      "exciting": { id: "menyenangkan / seru", en: "Making you feel happy and eager." },
       "father": { id: "ayah", en: "A male parent." },
-      "feel": { id: "merasa", en: "To experience a physical or emotional state." },
-      "first": { id: "pertama", en: "Before all others in order or time." },
-      "fly": { id: "terbang / menerbangkan", en: "To move through the air or pilot an aircraft." },
-      "for": { id: "untuk / selama", en: "Used to show purpose or duration of time." },
-      "friend": { id: "teman", en: "A person you like and know well." },
-      "friends": { id: "teman-teman", en: "People you like and spend time with." },
-      "from": { id: "dari", en: "Used to show the origin or starting point." },
+      "feel": { id: "merasa", en: "To experience a feeling or health condition." },
+      "first": { id: "pertama", en: "Before all others." },
+      "fly": { id: "menerbangkan / terbang", en: "To pilot or move through the air." },
+      "for": { id: "untuk / selama", en: "Used to show purpose or duration." },
+      "friend": { id: "teman", en: "Someone you like and know well." },
+      "friends": { id: "teman-teman", en: "More than one friend." },
+      "from": { id: "dari", en: "Showing the origin or starting point." },
       "future": { id: "masa depan", en: "The time after now." },
-      "games": { id: "permainan / gim", en: "Activities played for fun." },
-      "get": { id: "mendapatkan", en: "To receive or obtain something." },
-      "give": { id: "memberi / menyerah (give up)", en: "To hand over; with 'up', to stop trying." },
+      "games": { id: "permainan", en: "Activities played for fun." },
+      "get": { id: "mendapatkan", en: "To receive or earn." },
+      "give": { id: "memberi", en: "In 'give up': to stop trying." },
       "go": { id: "pergi", en: "To move or travel to a place." },
       "goal": { id: "tujuan", en: "Something you want to achieve." },
       "goals": { id: "tujuan-tujuan", en: "Things you want to achieve." },
-      "good": { id: "baik / bagus", en: "Of high quality or positive standard." },
-      "grades": { id: "nilai-nilai", en: "Marks or scores earned in school." },
-      "great": { id: "hebat / luar biasa", en: "Very good or wonderful." },
-      "grow": { id: "tumbuh", en: "To increase in size or become an adult." },
-      "had": { id: "memiliki / punya", en: "Past tense of 'have'." },
-      "happily": { id: "dengan bahagia", en: "In a happy and cheerful way." },
+      "good": { id: "baik / bagus", en: "Of high quality or positive." },
+      "grades": { id: "nilai-nilai", en: "Marks or scores in school." },
+      "great": { id: "hebat / bagus sekali", en: "Very good or wonderful." },
+      "grow": { id: "tumbuh", en: "In 'grow up': to become an adult." },
+      "had": { id: "memiliki", en: "Past tense of have." },
+      "happily": { id: "dengan senang / bahagia", en: "In a joyful way." },
       "hard": { id: "keras / giat", en: "With a lot of effort." },
-      "have": { id: "memiliki / mempunyai", en: "To own, hold, or experience something." },
-      "he": { id: "dia (laki-laki)", en: "Used to refer to a boy or man." },
-      "help": { id: "membantu", en: "To make it easier for someone to do something." },
-      "helping": { id: "membantu", en: "Giving assistance or care to others." },
-      "her": { id: "dia (perempuan) / miliknya", en: "Used to refer to a woman or girl." },
+      "have": { id: "memiliki / telah", en: "To own or hold; also used in perfect tense." },
+      "he": { id: "dia (laki-laki)", en: "Refers to a boy or man." },
+      "help": { id: "membantu", en: "To assist someone." },
+      "helping": { id: "membantu", en: "Giving assistance to others." },
+      "her": { id: "dia (perempuan) / miliknya", en: "Refers to a woman or girl." },
       "his": { id: "miliknya (laki-laki)", en: "Belonging to a boy or man." },
-      "hobbies": { id: "hobi-hobi", en: "Activities done regularly for pleasure." },
+      "hobbies": { id: "hobi-hobi", en: "Activities done for enjoyment in free time." },
       "hometown": { id: "kampung halaman", en: "The town or city where you come from." },
-      "how": { id: "bagaimana", en: "In what way or manner." },
+      "how": { id: "bagaimana", en: "Used to ask about condition or manner." },
       "human": { id: "manusia", en: "Relating to people." },
-      "i": { id: "saya / aku", en: "Used by a speaker to refer to themselves." },
+      "i": { id: "saya / aku", en: "The person speaking." },
       "improve": { id: "meningkatkan", en: "To become better." },
-      "in": { id: "di / dalam", en: "Inside a place or period of time." },
+      "in": { id: "di / di dalam", en: "Inside a place or area." },
       "inspiration": { id: "inspirasi", en: "Someone or something that motivates you." },
-      "interesting": { id: "menarik", en: "Holding your attention; enjoyable to learn about." },
-      "is": { id: "adalah", en: "Present form of 'be' used with he, she, it." },
-      "it": { id: "itu / hal itu", en: "Used to refer to a thing or situation." },
+      "interesting": { id: "menarik", en: "Catching your attention; fun to hear." },
+      "is": { id: "adalah", en: "Present form of 'be' for he/she/it." },
+      "it": { id: "itu", en: "Refers to a thing, idea, or situation." },
       "japan": { id: "Jepang", en: "An island country in East Asia." },
-      "job": { id: "pekerjaan", en: "Paid work that a person does." },
-      "kevin": { id: "Kevin", en: "The name of Daniel's best friend." },
-      "know": { id: "tahu / mengetahui", en: "To have information or understanding about something." },
+      "job": { id: "pekerjaan", en: "Work a person does to earn money." },
+      "kevin": { id: "Kevin", en: "Daniel's best friend who wants to be a doctor." },
+      "know": { id: "tahu", en: "To have information or understanding." },
       "landing": { id: "mendarat", en: "Coming down to the ground from the air." },
-      "languages": { id: "bahasa-bahasa", en: "Systems of words used to communicate." },
-      "laughed": { id: "tertawa", en: "Past tense of 'laugh'; made happy sounds." },
-      "learn": { id: "belajar / mempelajari", en: "To gain knowledge or a new skill." },
+      "languages": { id: "bahasa-bahasa", en: "Systems of words used by different countries." },
+      "laughed": { id: "tertawa", en: "Past tense of laugh; expressed amusement." },
+      "learn": { id: "belajar / mempelajari", en: "To gain knowledge or skill." },
       "love": { id: "suka sekali / mencintai", en: "To like something very much." },
-      "lunch": { id: "makan siang", en: "The meal eaten in the middle of the day." },
-      "made": { id: "membuat", en: "Past tense of 'make'." },
-      "make": { id: "membuat", en: "To create or cause something to happen." },
-      "many": { id: "banyak", en: "A large number of people or things." },
-      "may": { id: "mungkin", en: "Used to express possibility." },
+      "lunch": { id: "makan siang", en: "A meal eaten in the middle of the day." },
+      "made": { id: "membuat", en: "Past tense of make." },
+      "make": { id: "membuat", en: "To cause or create." },
+      "many": { id: "banyak", en: "A large number of." },
+      "may": { id: "mungkin", en: "Showing possibility." },
       "maybe": { id: "mungkin", en: "Perhaps; possibly." },
       "me": { id: "saya / aku", en: "Object form of 'I'." },
-      "more": { id: "lebih banyak", en: "A greater amount of something." },
+      "more": { id: "lebih banyak", en: "A greater amount." },
       "mother": { id: "ibu", en: "A female parent." },
       "my": { id: "milik saya / -ku", en: "Belonging to me." },
-      "name": { id: "nama", en: "A word by which a person or thing is called." },
-      "named": { id: "bernama", en: "Having a particular name." },
-      "need": { id: "perlu / membutuhkan", en: "To require something important." },
-      "never": { id: "tidak pernah", en: "At no time; not ever." },
-      "next": { id: "berikutnya / selanjutnya", en: "Coming immediately after the present one." },
+      "name": { id: "nama", en: "What someone is called." },
+      "named": { id: "bernama", en: "Called by the name of." },
+      "need": { id: "perlu / membutuhkan", en: "To require something." },
+      "never": { id: "tidak pernah", en: "Not at any time." },
+      "next": { id: "berikutnya", en: "Coming right after." },
       "not": { id: "tidak", en: "Used to make a sentence negative." },
       "nurse": { id: "perawat", en: "A person who takes care of sick people." },
-      "off": { id: "lepas (take off)", en: "Away from a place; with 'take', leave the ground." },
-      "often": { id: "sering", en: "Many times; frequently." },
-      "old": { id: "tua / berumur", en: "Used to tell someone's age." },
-      "one": { id: "satu / suatu", en: "The number 1; a single person or thing." },
-      "other": { id: "lain / lainnya", en: "Different from the one already mentioned." },
+      "of": { id: "dari", en: "Showing belonging or connection." },
+      "off": { id: "lepas (in 'taking off')", en: "In 'take off': leaving the ground to fly." },
+      "often": { id: "sering", en: "Many times." },
+      "old": { id: "tua / berumur", en: "Having lived for a certain number of years." },
+      "on": { id: "di / pada", en: "Showing position or continuation." },
+      "one": { id: "satu / suatu", en: "The number 1." },
+      "other": { id: "lain", en: "Different or additional." },
       "our": { id: "milik kita / kami", en: "Belonging to us." },
-      "ourselves": { id: "diri kita sendiri", en: "We/us personally." },
+      "ourselves": { id: "diri kita sendiri", en: "Us, emphasizing we personally." },
       "patient": { id: "sabar", en: "Able to wait calmly without getting upset." },
       "patients": { id: "pasien-pasien", en: "People who receive medical care." },
       "people": { id: "orang-orang", en: "Human beings in general." },
       "pilot": { id: "pilot", en: "A person who flies an airplane." },
-      "pilots": { id: "para pilot", en: "People who fly airplanes." },
-      "places": { id: "tempat-tempat", en: "Particular locations or areas." },
+      "places": { id: "tempat-tempat", en: "Locations or areas." },
       "plan": { id: "rencana", en: "Something you want to do." },
       "plans": { id: "rencana-rencana", en: "Things you want to do in the future." },
       "promise": { id: "janji", en: "A commitment to do something." },
-      "promised": { id: "berjanji", en: "Past tense of 'promise'; agreed firmly to do something." },
-      "replied": { id: "menjawab / membalas", en: "Past tense of 'reply'; answered someone." },
-      "right": { id: "benar / tepat", en: "True or correct." },
-      "said": { id: "mengatakan / berkata", en: "Past tense of 'say'." },
-      "saw": { id: "melihat", en: "Past tense of 'see'." },
-      "school": { id: "sekolah", en: "A place where children go to learn." },
-      "science": { id: "sains / ilmu pengetahuan", en: "The study of the natural and physical world." },
-      "see": { id: "melihat", en: "To notice something using your eyes." },
-      "she": { id: "dia (perempuan)", en: "Used to refer to a girl or woman." },
-      "sick": { id: "sakit", en: "Not feeling well; ill." },
-      "since": { id: "sejak", en: "From a particular time in the past until now." },
-      "smile": { id: "senyuman", en: "A happy expression on your face." },
-      "smiled": { id: "tersenyum", en: "Past tense of 'smile'." },
-      "sounds": { id: "terdengar", en: "Seems or appears when heard about." },
-      "started": { id: "mulai / memulai", en: "Past tense of 'start'; began doing something." },
-      "states": { id: "negara-negara bagian", en: "Areas forming a country (e.g., United States)." },
-      "still": { id: "masih", en: "Continuing to happen or exist." },
-      "stories": { id: "cerita-cerita", en: "Accounts of real or imaginary events." },
-      "study": { id: "belajar", en: "To spend time learning about a subject." },
-      "support": { id: "mendukung", en: "To help and encourage someone." },
-      "taking": { id: "lepas (taking off)", en: "With 'off', rising into the air." },
+      "promised": { id: "berjanji", en: "Past tense of promise." },
+      "replied": { id: "menjawab / membalas", en: "Past tense of reply; answered." },
+      "right": { id: "benar", en: "Correct or true." },
+      "said": { id: "berkata", en: "Past tense of say." },
+      "saw": { id: "melihat", en: "Past tense of see." },
+      "school": { id: "sekolah", en: "A place where children learn." },
+      "science": { id: "sains / IPA", en: "The study of nature and how things work." },
+      "see": { id: "melihat", en: "To notice with your eyes." },
+      "she": { id: "dia (perempuan)", en: "Refers to a girl or woman." },
+      "sick": { id: "sakit", en: "Not healthy; ill." },
+      "since": { id: "sejak", en: "From that time until now." },
+      "smile": { id: "senyuman", en: "A happy expression on the face." },
+      "smiled": { id: "tersenyum", en: "Past tense of smile." },
+      "sounds": { id: "terdengar", en: "Seems like when you hear it." },
+      "started": { id: "mulai", en: "Past tense of start; began." },
+      "states": { id: "negara bagian (United States)", en: "Part of 'United States' (USA)." },
+      "still": { id: "masih", en: "Continuing until now." },
+      "stories": { id: "cerita-cerita", en: "Accounts of events or experiences." },
+      "study": { id: "belajar", en: "To learn about a subject." },
+      "support": { id: "mendukung", en: "To help someone." },
+      "taking": { id: "sedang lepas (in 'taking off')", en: "In 'taking off': leaving the ground." },
       "talk": { id: "berbicara / mengobrol", en: "To speak with someone." },
-      "talking": { id: "berbicara / mengobrol", en: "Speaking with someone about something." },
-      "tells": { id: "menceritakan / memberitahu", en: "Gives information or stories to someone." },
-      "that": { id: "itu / bahwa", en: "Used to point out a specific thing or event." },
+      "talking": { id: "berbicara / mengobrol", en: "Speaking with someone." },
+      "tells": { id: "menceritakan / memberitahu", en: "Shares information or a story." },
+      "that": { id: "itu / bahwa", en: "Refers to a specific thing or idea." },
       "that's": { id: "itu adalah", en: "Short form of 'that is'." },
-      "thats": { id: "itu adalah", en: "Short form of 'that is'." },
       "the": { id: "itu (kata sandang)", en: "Used before a specific noun." },
       "them": { id: "mereka", en: "Object form of 'they'." },
-      "then": { id: "kemudian / lalu", en: "After that; next in time." },
+      "then": { id: "kemudian / lalu", en: "Next after that." },
       "three": { id: "tiga", en: "The number 3." },
-      "to": { id: "ke / untuk", en: "Used to show direction, purpose, or before a verb." },
-      "took": { id: "membawa / mengajak", en: "Past tense of 'take'." },
-      "travel": { id: "bepergian", en: "To go from one place to another." },
-      "traveling": { id: "bepergian", en: "Going on a journey to different places." },
-      "travelling": { id: "bepergian", en: "Going on a journey to different places." },
+      "to": { id: "ke / untuk", en: "Showing direction, purpose, or infinitive verb." },
+      "took": { id: "mengajak / membawa", en: "Past tense of take." },
+      "travel": { id: "bepergian", en: "To go to different places." },
+      "travelling": { id: "bepergian", en: "Going on trips to different places." },
       "twelve": { id: "dua belas", en: "The number 12." },
       "uncle": { id: "paman", en: "The brother of your mother or father." },
-      "united": { id: "serikat / bersatu", en: "Joined together (as in the United States)." },
+      "united": { id: "bersatu (United States)", en: "Joined together; part of 'United States'." },
       "university": { id: "universitas", en: "A place where people study after school." },
-      "up": { id: "atas / dewasa (grow up)", en: "Toward a higher position; with 'grow', become an adult." },
-      "use": { id: "menggunakan", en: "To do something with a tool, skill, or language." },
-      "visit": { id: "mengunjungi", en: "To go to see a person or place." },
-      "want": { id: "ingin", en: "To wish or desire to have or do something." },
-      "wanted": { id: "ingin / menginginkan", en: "Past tense of 'want'." },
-      "was": { id: "adalah / berada (lampau)", en: "Past form of 'be' used with I, he, she, it." },
-      "we": { id: "kami / kita", en: "Used to refer to the speaker and others." },
-      "went": { id: "pergi", en: "Past tense of 'go'." },
-      "were": { id: "adalah / berada (lampau)", en: "Past form of 'be' used with you, we, they." },
-      "what": { id: "apa", en: "Used to ask for information about something." },
+      "up": { id: "ke atas (in 'grow up' / 'give up')", en: "Used in phrasal verbs like 'grow up' and 'give up'." },
+      "use": { id: "menggunakan", en: "To employ something for a purpose." },
+      "visit": { id: "mengunjungi", en: "To go to see a place or person." },
+      "want": { id: "ingin", en: "To wish for something." },
+      "wanted": { id: "menginginkan", en: "Past tense of want." },
+      "was": { id: "adalah (lampau)", en: "Past tense of 'am' and 'is'." },
+      "we": { id: "kami / kita", en: "Me and other people." },
+      "went": { id: "pergi (lampau)", en: "Past tense of go." },
+      "were": { id: "adalah (lampau)", en: "Past tense of 'are'." },
+      "what": { id: "apa", en: "Used to ask about things." },
       "when": { id: "ketika / kapan", en: "At the time that." },
-      "will": { id: "akan", en: "Used to talk about future actions or promises." },
-      "with": { id: "dengan", en: "Accompanied by or using something." },
-      "work": { id: "bekerja", en: "To do a job or put in effort." },
-      "works": { id: "bekerja", en: "Performs a job or task regularly." },
-      "world": { id: "dunia", en: "The Earth and all the people and places on it." },
-      "would": { id: "akan", en: "Used to imagine a future or possible situation." },
-      "wow": { id: "wah!", en: "An exclamation showing surprise or admiration." },
+      "will": { id: "akan", en: "Used to talk about the future." },
+      "with": { id: "dengan", en: "Together or using." },
+      "work": { id: "bekerja", en: "To put in effort to do a job or task." },
+      "works": { id: "bekerja", en: "Does a job." },
+      "world": { id: "dunia", en: "The earth and all countries on it." },
+      "would": { id: "akan", en: "Used to imagine a possible situation." },
+      "wow": { id: "wah!", en: "An expression of surprise or excitement." },
       "years": { id: "tahun", en: "Periods of 12 months." },
-      "yes": { id: "ya", en: "Used to agree or give a positive answer." },
-      "you": { id: "kamu / Anda", en: "Used to refer to the person being spoken to." },
-      "young": { id: "muda", en: "Not old; having lived for a short time." },
-      "younger": { id: "lebih muda", en: "Having lived for fewer years." },
+      "yes": { id: "ya", en: "Used to agree or answer positively." },
+      "you": { id: "kamu / Anda", en: "The person being spoken to." },
+      "young": { id: "muda", en: "Not old." },
+      "younger": { id: "lebih muda", en: "At an earlier age." },
       "your": { id: "milikmu / -mu", en: "Belonging to you." }
     };
 
@@ -1604,6 +1478,8 @@
     };
 
     const STORAGE_KEY = "future_plan_session_v1";
+    const TAB_SESSION_KEY = "future_plan_tab_active";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyTq8tFS18b8d39tAk9CmFdzGziWlCOFug5SlJQTlPxSh3-mRDDeHtEt230UAtcw0AC/exec";
 
     function saveSession() {
       try {
@@ -1706,25 +1582,36 @@
           document.getElementById("badge-verbs").classList.remove("hidden");
         }
         if (state.personalSubmitted) {
-          document.getElementById("personal-score-banner").classList.remove("hidden");
+          document.getElementById("personal-status-banner").classList.remove("hidden");
           document.getElementById("personal-submit-btn").classList.add("hidden");
           document.getElementById("personal-edit-btn").classList.remove("hidden");
           document.getElementById("badge-personal").classList.remove("hidden");
         }
-
         if (state.writingText) {
           const wBox = document.getElementById("writing-textarea");
           if (wBox) wBox.value = state.writingText;
-          handleWritingInput(state.writingText);
+          if (state.writingSubmitted) {
+            document.getElementById("writing-textarea").disabled = true;
+            document.getElementById("writing-submit-btn").classList.add("hidden");
+            document.getElementById("writing-edit-btn").classList.remove("hidden");
+            document.getElementById("badge-writing").classList.remove("hidden");
+            document.getElementById("writing-word-count-badge").textContent = state.writingWordCount + " / 80 words";
+            document.getElementById("writing-status-text").textContent = "✓ Writing submitted (" + state.writingWordCount + " words).";
+          } else {
+            handleWritingInput(state.writingText);
+          }
         }
 
         updateHeaderProgress();
 
+        const isTabActive = sessionStorage.getItem(TAB_SESSION_KEY) === "1";
         if (hasSession && state.studentName) {
           syncStudentName(state.studentName);
-          document.getElementById("cover-screen").classList.add("hidden");
-          document.getElementById("main-app-container").classList.remove("hidden");
-          switchTab(state.currentTab || "story");
+          if (isTabActive) {
+            document.getElementById("cover-screen").classList.add("hidden");
+            document.getElementById("main-app-container").classList.remove("hidden");
+            switchTab(state.currentTab || "story");
+          }
         }
       } catch (err) {
         console.error("Initialization error:", err);
@@ -1766,22 +1653,6 @@
       saveSession();
     }
 
-    function handleStartLearning(event) {
-      event.preventDefault();
-      const coverInput = document.getElementById("cover-student-name");
-      const nameVal = (coverInput ? coverInput.value : state.studentName).trim();
-      if (!nameVal) {
-        showToast("Please enter your full name to start.", "error");
-        return;
-      }
-      syncStudentName(nameVal);
-      document.getElementById("cover-screen").classList.add("hidden");
-      document.getElementById("main-app-container").classList.remove("hidden");
-      saveSession();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      showToast("Welcome, " + nameVal + "! Tap any word to listen.", "success");
-    }
-
     const TAB_LABELS = {
       story: "📖 Read & Tap",
       flashcards: "🗂️ Flashcards (20)",
@@ -1794,6 +1665,23 @@
       speaking: "🎙️ Personal & Speaking (10)",
       summary: "🏆 Result"
     };
+
+    function handleStartLearning(event) {
+      event.preventDefault();
+      const coverInput = document.getElementById("cover-student-name");
+      const nameVal = (coverInput ? coverInput.value : state.studentName).trim();
+      if (!nameVal) {
+        showToast("Please enter your full name to start.", "error");
+        return;
+      }
+      syncStudentName(nameVal);
+      sessionStorage.setItem(TAB_SESSION_KEY, "1");
+      document.getElementById("cover-screen").classList.add("hidden");
+      document.getElementById("main-app-container").classList.remove("hidden");
+      saveSession();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("Welcome, " + nameVal + "! Tap any word to listen.", "success");
+    }
 
     function toggleHamburgerMenu(forceClose) {
       const panel = document.getElementById("hamburger-menu-panel");
@@ -1956,9 +1844,8 @@
     function handleWordTap(rawWord, el) {
       document.querySelectorAll(".story-word.active-word").forEach(function (w) { w.classList.remove("active-word"); });
       el.classList.add("active-word");
-      const key = rawWord.toLowerCase();
-      const strippedKey = key.replace(/['’]/g, "");
-      const entry = WORD_DICTIONARY[key] || WORD_DICTIONARY[strippedKey] || { id: "terjemahan tidak ditemukan", en: "Definition unavailable." };
+      const key = rawWord.toLowerCase().replace(/^'+|'+$/g, "");
+      const entry = WORD_DICTIONARY[key] || { id: "kata dalam bacaan", en: "A word used in Daniel & Kevin's story 'Future Plan'." };
       state.activePopoverWord = rawWord;
       state.activePopoverIndo = entry.id.split("/")[0].trim();
       document.getElementById("popover-word").textContent = rawWord;
@@ -2256,28 +2143,28 @@
     }
 
     function renderPersonal() {
-      const container = document.getElementById("personal-questions-list");
-      if (!container) return;
-      container.innerHTML = "";
+      const list = document.getElementById("personal-questions-list");
+      if (!list) return;
+      list.innerHTML = "";
       PERSONAL_QUESTIONS.forEach(function (qText, idx) {
         const card = document.createElement("div");
-        card.className = "p-4 sm:p-5 rounded-2xl border border-stone-200 bg-paper/60 space-y-2.5";
+        card.className = "p-4 rounded-2xl border border-stone-200 bg-paper/60 space-y-2.5";
 
         const label = document.createElement("label");
-        label.htmlFor = "personal-input-" + idx;
+        label.htmlFor = "personal-ans-" + idx;
         label.className = "block font-semibold text-stone-900 text-sm sm:text-base";
         label.textContent = (idx + 1) + ". " + qText;
         card.appendChild(label);
 
         const textarea = document.createElement("textarea");
-        textarea.id = "personal-input-" + idx;
+        textarea.id = "personal-ans-" + idx;
         textarea.rows = 2;
         textarea.disabled = state.personalSubmitted;
         textarea.value = state.personalAnswers[idx] || "";
         textarea.placeholder = "Write a full sentence here (not a short answer)...";
         textarea.className = "w-full p-3 rounded-xl border-2 text-sm text-stone-800 leading-relaxed focus:outline-none transition " + (
           state.personalSubmitted
-            ? "border-emerald-300 bg-emerald-50/50 text-stone-700"
+            ? "border-emerald-300 bg-emerald-50/60 text-emerald-950"
             : "border-amber-200 bg-white focus:border-sage"
         );
         textarea.oninput = function (e) {
@@ -2285,31 +2172,30 @@
           saveSession();
         };
         card.appendChild(textarea);
-
-        container.appendChild(card);
+        list.appendChild(card);
       });
     }
 
     function submitPersonal() {
       const unanswered = state.personalAnswers.filter(function (v) { return !(v || "").trim(); }).length;
       if (unanswered > 0) {
-        showToast("Please answer all 10 questions (" + unanswered + " remaining).", "error");
+        showToast("Please answer all 10 personal/opinion questions (" + unanswered + " remaining).", "error");
         return;
       }
       state.personalSubmitted = true;
-      document.getElementById("personal-score-banner").classList.remove("hidden");
+      document.getElementById("personal-status-banner").classList.remove("hidden");
       document.getElementById("personal-submit-btn").classList.add("hidden");
       document.getElementById("personal-edit-btn").classList.remove("hidden");
       document.getElementById("badge-personal").classList.remove("hidden");
       saveSession();
       renderPersonal();
       updateHeaderProgress();
-      showToast("Personal / Opinion submitted! (10 / 10 answered)", "success");
+      showToast("Personal / Opinion answers submitted!", "success");
     }
 
     function enablePersonalEdit() {
       state.personalSubmitted = false;
-      document.getElementById("personal-score-banner").classList.add("hidden");
+      document.getElementById("personal-status-banner").classList.add("hidden");
       document.getElementById("personal-submit-btn").classList.remove("hidden");
       document.getElementById("personal-edit-btn").classList.add("hidden");
       document.getElementById("badge-personal").classList.add("hidden");
@@ -2621,28 +2507,6 @@
       updateLockCard("status-card-verbs", state.verbsSubmitted, state.verbsScore + "/30");
       updateLockCard("status-card-personal", state.personalSubmitted, "10/10");
 
-      // Always show the report card & checklist
-      document.getElementById("summary-locked-card").classList.toggle("hidden", allDone);
-      document.getElementById("summary-unlocked-card").classList.remove("hidden");
-
-      // Enable or disable Share & Save buttons based on completion
-      const waBtn = document.getElementById("btn-share-whatsapp");
-      const pdfBtn = document.getElementById("btn-save-pdf");
-      const lockHint = document.getElementById("share-lock-hint");
-      if (waBtn && pdfBtn) {
-        waBtn.disabled = !allDone;
-        pdfBtn.disabled = !allDone;
-        waBtn.className = allDone
-          ? "flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-base shadow-md transition active:scale-95 cursor-pointer"
-          : "flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-stone-300 text-stone-500 font-bold text-base shadow-sm transition cursor-not-allowed";
-        pdfBtn.className = allDone
-          ? "flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-clay hover:bg-clayDark text-white font-bold text-base shadow-md transition active:scale-95 cursor-pointer"
-          : "flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-stone-300 text-stone-500 font-bold text-base shadow-sm transition cursor-not-allowed";
-      }
-      if (lockHint) {
-        lockHint.classList.toggle("hidden", allDone);
-      }
-
       const total = state.quizScore + state.structureScore + state.verbsScore;
       const pct = Math.round((total / 55) * 100);
       document.getElementById("report-student-name").textContent = state.studentName || "Student";
@@ -2653,17 +2517,33 @@
       document.getElementById("report-structure-pct").textContent = Math.round((state.structureScore / 10) * 100) + "%";
       document.getElementById("report-verbs-score").textContent = state.verbsScore + " / 30";
       document.getElementById("report-verbs-pct").textContent = Math.round((state.verbsScore / 30) * 100) + "%";
+      document.getElementById("report-personal-status").textContent = state.personalSubmitted ? "Submitted (10/10)" : "Pending";
       document.getElementById("report-total-points").textContent = total + " / 55";
       document.getElementById("report-total-percent").textContent = pct + "%";
+
+      const waBtn = document.getElementById("btn-share-whatsapp");
+      const pdfBtn = document.getElementById("btn-save-pdf");
+      if (waBtn) {
+        waBtn.disabled = !allDone;
+        waBtn.className = allDone
+          ? "flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-base shadow-md transition active:scale-95 cursor-pointer"
+          : "flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-stone-200 text-stone-400 font-bold text-base shadow-sm transition cursor-not-allowed";
+      }
+      if (pdfBtn) {
+        pdfBtn.disabled = !allDone;
+        pdfBtn.className = allDone
+          ? "flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-clay hover:bg-clayDark text-white font-bold text-base shadow-md transition active:scale-95 cursor-pointer"
+          : "flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-stone-200 text-stone-400 font-bold text-base shadow-sm transition cursor-not-allowed";
+      }
     }
 
     function updateLockCard(id, isDone, text) {
       const el = document.getElementById(id);
       if (!el) return;
-      el.className = isDone ? "p-4 rounded-2xl border border-emerald-300 bg-emerald-50 flex items-center justify-between" : "p-4 rounded-2xl border border-stone-200 bg-stone-50 flex items-center justify-between";
+      el.className = isDone ? "p-3.5 rounded-2xl border border-emerald-300 bg-emerald-50 flex items-center justify-between gap-2" : "p-3.5 rounded-2xl border border-stone-200 bg-stone-50 flex items-center justify-between gap-2";
       const btn = el.querySelector("button");
       btn.textContent = isDone ? ("✓ " + text) : "Go";
-      btn.className = isDone ? "px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold" : "px-3 py-1.5 rounded-xl bg-clay text-white text-xs font-semibold";
+      btn.className = isDone ? "px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold shrink-0" : "px-3 py-1.5 rounded-xl bg-clay text-white text-xs font-semibold shrink-0";
     }
 
     function pdfSafe(str) {
@@ -2715,29 +2595,24 @@
       });
 
       heading("3. Exercises Summary");
-      doc.text("Comprehension: " + state.quizScore + "/15 | Sentence Structure: " + state.structureScore + "/10 | Irregular Verbs: " + state.verbsScore + "/30 | Personal / Opinion: " + (state.personalSubmitted ? "10/10 Completed" : "Incomplete"), margin, y, { maxWidth: width });
+      doc.text("Comprehension: " + state.quizScore + "/15 | Sentence Structure: " + state.structureScore + "/10 | Irregular Verbs: " + state.verbsScore + "/30", margin, y);
       y += 8;
 
-      const answeredPersonal = PERSONAL_QUESTIONS.filter(function (_, idx) {
-        return (state.personalAnswers[idx] || "").trim().length > 0;
+      heading("4. Personal / Opinion (10)");
+      doc.setFont("helvetica", "normal"); doc.setFontSize(9.5);
+      PERSONAL_QUESTIONS.forEach(function (q, idx) {
+        const qText = (idx + 1) + ". " + pdfSafe(q);
+        const aText = "Answer: " + pdfSafe(state.personalAnswers[idx] || "-");
+        const qLines = doc.splitTextToSize(qText, width);
+        const aLines = doc.splitTextToSize(aText, width);
+        checkSpace((qLines.length + aLines.length) * 4.5 + 4);
+        doc.setFont("helvetica", "bold");
+        doc.text(qLines, margin, y);
+        y += qLines.length * 4.5;
+        doc.setFont("times", "normal");
+        doc.text(aLines, margin, y);
+        y += aLines.length * 4.5 + 3;
       });
-      if (answeredPersonal.length > 0) {
-        heading("4. Personal / Opinion (10 Questions)");
-        doc.setFontSize(9.5);
-        PERSONAL_QUESTIONS.forEach(function (qText, idx) {
-          const ans = (state.personalAnswers[idx] || "").trim();
-          if (!ans) return;
-          const qLines = doc.splitTextToSize((idx + 1) + ". " + pdfSafe(qText), width);
-          const aLines = doc.splitTextToSize("Answer: " + pdfSafe(ans), width);
-          checkSpace((qLines.length + aLines.length) * 4.5 + 4);
-          doc.setFont("helvetica", "bold");
-          doc.text(qLines, margin, y);
-          y += qLines.length * 4.5;
-          doc.setFont("times", "normal");
-          doc.text(aLines, margin, y);
-          y += aLines.length * 4.5 + 3;
-        });
-      }
 
       if (state.writingSubmitted && state.writingText.trim()) {
         heading("5. Optional Writing Practice (" + state.writingWordCount + " words)");
@@ -2771,8 +2646,53 @@
       return doc;
     }
 
+    function sendResultsToGmail(actionName, pdfDoc) {
+      if (!GOOGLE_SCRIPT_URL) return;
+      const total = state.quizScore + state.structureScore + state.verbsScore;
+      const pct = Math.round((total / 55) * 100);
+      const personalSummary = PERSONAL_QUESTIONS.map(function (q, idx) {
+        return (idx + 1) + ". " + q + "\nAnswer: " + (state.personalAnswers[idx] || "-");
+      }).join("\n\n");
+      const speakingSummary = SPEAKING_PROMPTS
+        .filter(function (p) { return (state.speakingAnswers[p.question] || "").trim().length > 0; })
+        .map(function (p, idx) {
+          return (idx + 1) + ". " + p.question + "\nAnswer: " + state.speakingAnswers[p.question];
+        }).join("\n\n");
+
+      const safeName = (state.studentName || "Student").replace(/[^a-z0-9]/gi, "_");
+      let pdfBase64 = "";
+      if (pdfDoc && typeof pdfDoc.output === "function") {
+        try {
+          const dataUri = pdfDoc.output("datauristring");
+          pdfBase64 = dataUri.split(",")[1] || "";
+        } catch (e) {}
+      }
+
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          lessonTitle: STORY_TITLE,
+          action: actionName,
+          studentName: state.studentName || "Student",
+          quizScore: state.quizScore + "/15",
+          structureScore: state.structureScore + "/10",
+          verbsScore: state.verbsScore + "/30",
+          totalScore: total + "/55 (" + pct + "%)",
+          personalAnswers: personalSummary,
+          writingWordCount: state.writingSubmitted ? state.writingWordCount : 0,
+          writingText: state.writingSubmitted ? state.writingText : "",
+          speakingAnswers: speakingSummary,
+          pdfFileName: "Future_Plan_Result_" + safeName + ".pdf",
+          pdfBase64: pdfBase64
+        })
+      }).catch(function () {});
+    }
+
     function savePDFToDevice() {
       const doc = buildPDFDocument();
+      sendResultsToGmail("Save PDF", doc);
       const name = (state.studentName || "Student").replace(/[^a-z0-9]/gi, "_");
       if (doc) { doc.save("Future_Plan_Result_" + name + ".pdf"); showToast("PDF result saved!", "success"); }
       else window.print();
@@ -2782,7 +2702,11 @@
       const total = state.quizScore + state.structureScore + state.verbsScore;
       const pct = Math.round((total / 55) * 100);
       const summary = "*Future Plan - Result*\nStudent: *" + (state.studentName || "Student") + "*\nTotal: *" + total + "/55 (" + pct + "%)*";
-      savePDFToDevice();
+      const doc = buildPDFDocument();
+      sendResultsToGmail("Share WhatsApp", doc);
+      const name = (state.studentName || "Student").replace(/[^a-z0-9]/gi, "_");
+      if (doc) { doc.save("Future_Plan_Result_" + name + ".pdf"); showToast("PDF result saved!", "success"); }
+      else window.print();
       window.open("https://wa.me/?text=" + encodeURIComponent(summary), "_blank", "noopener,noreferrer");
     }
   </script>
